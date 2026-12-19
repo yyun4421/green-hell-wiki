@@ -1,1111 +1,614 @@
 
-/* =====================================================
-   GREEN HELL WIKI
-   Survival Encyclopedia
-   Korean / English / Japanese / Chinese
-   ===================================================== */
-
 "use strict";
 
-/* -------------------------
-   LANGUAGE DATA
-------------------------- */
+/* ==========================================
+   GREEN HELL WIKI 2.0
+   Survival Guide + Item Encyclopedia
+   ========================================== */
 
-const words = {
-  ko: {
-    title: "정글 생존 백과사전",
-    sub: "그린 헬의 생존 아이템과 정보를 찾아보세요.",
-    search: "아이템 이름 검색...",
-    list: "생존 아이템 도감",
-    all: "전체",
-    tools: "도구",
-    resources: "자원",
-    plants: "식물",
-    food: "음식",
-    building: "건축",
-    weapons: "무기",
-    more: "상세 정보",
-    description: "아이템 설명",
-    crafting: "제작 정보",
-    location: "획득 정보",
-    note: "참고 사항",
-    empty: "검색 결과가 없습니다.",
-    back: "목록으로 돌아가기",
-    verify: "정확한 제작 재료와 획득 위치는 게임 버전 및 진행 상황에 따라 달라질 수 있습니다. 게임 내에서 확인해 주세요.",
-    count: "개"
-  },
-  en: {
-    title: "Green Hell Survival Encyclopedia",
-    sub: "Explore survival items and information.",
-    search: "Search items...",
-    list: "Survival Item Guide",
-    all: "All",
-    tools: "Tools",
-    resources: "Resources",
-    plants: "Plants",
-    food: "Food",
-    building: "Building",
-    weapons: "Weapons",
-    more: "Details",
-    description: "Description",
-    crafting: "Crafting",
-    location: "Where to find",
-    note: "Information",
-    empty: "No results found.",
-    back: "Back to list",
-    verify: "Exact recipes and locations may vary by game version and progress. Check in the game.",
-    count: "items"
-  },
-  ja: {
-    title: "Green Hell サバイバル図鑑",
-    sub: "サバイバルアイテムと情報を調べましょう。",
-    search: "アイテムを検索...",
-    list: "サバイバルアイテム",
-    all: "すべて",
-    tools: "道具",
-    resources: "資源",
-    plants: "植物",
-    food: "食べ物",
-    building: "建築",
-    weapons: "武器",
-    more: "詳細",
-    description: "アイテムの説明",
-    crafting: "クラフト情報",
-    location: "入手情報",
-    note: "注意",
-    empty: "検索結果がありません。",
-    back: "一覧に戻る",
-    verify: "正確な材料や場所はゲームのバージョンによって異なる場合があります。",
-    count: "個"
-  },
-  zh: {
-    title: "Green Hell 生存百科",
-    sub: "查找生存物品和游戏信息。",
-    search: "搜索物品...",
-    list: "生存物品图鉴",
-    all: "全部",
-    tools: "工具",
-    resources: "资源",
-    plants: "植物",
-    food: "食物",
-    building: "建造",
-    weapons: "武器",
-    more: "详细信息",
-    description: "物品说明",
-    crafting: "制作信息",
-    location: "获取信息",
-    note: "注意事项",
-    empty: "没有找到结果。",
-    back: "返回列表",
-    verify: "准确材料和地点可能因游戏版本而异，请在游戏中确认。",
-    count: "个"
-  }
+const LANG = {
+ ko: {
+  title:"GREEN HELL WIKI",
+  subtitle:"정글에서 살아남기 위한 모든 지식",
+  home:"홈",
+  guide:"생존 가이드북",
+  items:"아이템 도감",
+  search:"검색...",
+  all:"전체",
+  tools:"도구",
+  resources:"자원",
+  plants:"식물",
+  food:"음식",
+  building:"건축",
+  weapons:"무기",
+  read:"읽어보기",
+  back:"뒤로 가기",
+  description:"설명",
+  recipe:"제작 정보",
+  location:"획득 정보",
+  notice:"게임 버전에 따라 정보가 달라질 수 있습니다.",
+  empty:"검색 결과가 없습니다.",
+  guides:[
+   {
+    title:"처음 정글에 도착했다면?",
+    intro:"처음에는 주변을 살피고 기본적인 생존 준비부터 시작하세요.",
+    steps:[
+     "주변 환경과 이동할 수 있는 길을 살펴봅니다.",
+     "주변에서 기본 자원을 찾아봅니다.",
+     "물을 확보할 수 있는 장소를 확인합니다.",
+     "먹을 수 있는 음식인지 종류를 확인합니다.",
+     "휴식할 수 있는 장소를 준비합니다."
+    ],
+    tip:"처음부터 멀리 이동하기보다는 주변 환경을 익히는 것이 좋습니다."
+   },
+   {
+    title:"물 관리 가이드",
+    intro:"정글에서는 물을 확보하고 안전하게 관리하는 것이 중요합니다.",
+    steps:[
+     "물을 얻을 수 있는 장소를 찾아봅니다.",
+     "물을 담을 수 있는 용기를 준비합니다.",
+     "게임 내 물 상태와 오염 여부를 확인합니다.",
+     "물을 마시기 전 게임에서 안내하는 처리 방법을 확인합니다."
+    ],
+    tip:"게임에 표시되는 물의 상태를 꼭 확인하세요."
+   },
+   {
+    title:"음식과 영양 관리",
+    intro:"다양한 음식으로 캐릭터의 영양 상태를 관리하세요.",
+    steps:[
+     "주변에서 얻을 수 있는 식량을 확인합니다.",
+     "식물과 열매의 종류를 구별합니다.",
+     "먹을 수 있는 음식인지 확인합니다.",
+     "조리할 수 있는 음식은 게임 내 조리 정보를 확인합니다.",
+     "영양 상태를 주기적으로 살펴봅니다."
+    ],
+    tip:"이름이나 생김새만 보고 식물을 먹지 말고 게임 내 정보를 확인하세요."
+   },
+   {
+    title:"첫 번째 거점 만들기",
+    intro:"탐험 중 돌아와 쉴 수 있는 장소를 준비해 보세요.",
+    steps:[
+     "주변 환경을 확인하고 거점 위치를 정합니다.",
+     "건축에 필요한 자원을 확인합니다.",
+     "게임의 건축 메뉴에서 만들 수 있는 구조물을 확인합니다.",
+     "휴식 장소를 준비합니다.",
+     "보관과 물 관리 시설을 차근차근 추가합니다."
+    ],
+    tip:"처음에는 작은 거점부터 시작해도 충분합니다."
+   },
+   {
+    title:"정글 탐험 준비",
+    intro:"탐험을 떠나기 전 필요한 정보를 확인하세요.",
+    steps:[
+     "현재 위치와 지도를 확인합니다.",
+     "음식과 물 상태를 점검합니다.",
+     "필요한 도구를 챙깁니다.",
+     "이동할 지역을 미리 확인합니다.",
+     "돌아올 방향을 기억해 둡니다."
+    ],
+    tip:"탐험할 때는 현재 위치와 이동 경로를 계속 확인하세요."
+   }
+  ]
+ },
+ en:{
+  title:"GREEN HELL WIKI",
+  subtitle:"Knowledge for surviving the jungle",
+  home:"Home",guide:"Survival Guide",items:"Item Guide",
+  search:"Search...",all:"All",tools:"Tools",
+  resources:"Resources",plants:"Plants",food:"Food",
+  building:"Building",weapons:"Weapons",read:"Read",
+  back:"Back",description:"Description",
+  recipe:"Crafting information",location:"Where to find",
+  notice:"Information may vary by game version.",
+  empty:"No results found.",
+  guides:[
+   {title:"Your first moments in the jungle",
+    intro:"Start by learning about your surroundings.",
+    steps:["Look around and check nearby paths.","Find basic resources.","Look for water sources.","Identify available food.","Prepare a resting place."],
+    tip:"Learn your surroundings before travelling far."},
+   {title:"Water management",
+    intro:"Finding and managing water is important.",
+    steps:["Look for water sources.","Prepare a suitable container.","Check the water status in the game.","Follow the in-game water treatment information."],
+    tip:"Always check the water status shown in the game."},
+   {title:"Food and nutrition",
+    intro:"Manage your character's nutrition with different foods.",
+    steps:["Look for available food.","Identify plants and fruits.","Check whether food is edible.","Check cooking information.","Monitor nutrition."],
+    tip:"Do not eat unidentified plants."},
+   {title:"Building your first base",
+    intro:"Prepare a place where you can rest.",
+    steps:["Choose a suitable location.","Check required materials.","Review available structures.","Prepare a resting area.","Add storage and water facilities."],
+    tip:"Start with a small base."},
+   {title:"Preparing for exploration",
+    intro:"Check your supplies before travelling.",
+    steps:["Check your map and position.","Review food and water.","Bring necessary tools.","Check your destination.","Remember your return route."],
+    tip:"Keep track of your position and route."}
+  ]
+ },
+ ja:{
+  title:"GREEN HELL WIKI",
+  subtitle:"ジャングルで生き抜くための知識",
+  home:"ホーム",guide:"サバイバルガイド",items:"アイテム図鑑",
+  search:"検索...",all:"すべて",tools:"道具",
+  resources:"資源",plants:"植物",food:"食べ物",
+  building:"建築",weapons:"武器",read:"読む",
+  back:"戻る",description:"説明",recipe:"クラフト情報",
+  location:"入手情報",notice:"情報はゲームのバージョンによって異なる場合があります。",
+  empty:"検索結果がありません。",
+  guides:[
+   {title:"ジャングルに到着したら",intro:"まず周囲の環境を確認しましょう。",
+    steps:["周囲や道を確認します。","基本的な資源を探します。","水を確保できる場所を探します。","食べ物の種類を確認します。","休める場所を準備します。"],tip:"遠くへ行く前に周囲を覚えましょう。"},
+   {title:"水の管理",intro:"水の確保と管理は重要です。",
+    steps:["水源を探します。","容器を準備します。","水の状態を確認します。","ゲーム内の処理方法を確認します。"],tip:"水の状態を必ず確認しましょう。"},
+   {title:"食べ物と栄養",intro:"さまざまな食べ物で栄養を管理します。",
+    steps:["食料を探します。","植物や果物を見分けます。","食べられるか確認します。","調理情報を確認します。","栄養状態を確認します。"],tip:"種類が分からない植物は食べないでください。"},
+   {title:"最初の拠点",intro:"休める場所を準備しましょう。",
+    steps:["場所を選びます。","必要な材料を確認します。","建築メニューを確認します。","休憩場所を準備します。","収納や水の設備を追加します。"],tip:"小さな拠点から始めましょう。"},
+   {title:"探検の準備",intro:"出発前に持ち物を確認しましょう。",
+    steps:["地図と位置を確認します。","食料と水を確認します。","必要な道具を準備します。","目的地を確認します。","帰り道を覚えておきます。"],tip:"現在地と移動ルートを確認しましょう。"}
+  ]
+ },
+ zh:{
+  title:"GREEN HELL WIKI",
+  subtitle:"丛林生存知识",
+  home:"首页",guide:"生存指南",items:"物品图鉴",
+  search:"搜索...",all:"全部",tools:"工具",
+  resources:"资源",plants:"植物",food:"食物",
+  building:"建造",weapons:"武器",read:"阅读",
+  back:"返回",description:"说明",recipe:"制作信息",
+  location:"获取信息",notice:"信息可能因游戏版本而异。",
+  empty:"没有找到结果。",
+  guides:[
+   {title:"刚到丛林怎么办？",intro:"首先了解周围环境。",
+    steps:["观察周围环境和道路。","寻找基础资源。","寻找水源。","确认食物种类。","准备休息地点。"],tip:"先熟悉周围环境，再进行远距离探索。"},
+   {title:"水资源管理",intro:"寻找和管理水资源非常重要。",
+    steps:["寻找水源。","准备合适的容器。","检查游戏中的水质状态。","查看游戏内的处理方法。"],tip:"记得检查游戏显示的水质状态。"},
+   {title:"食物与营养",intro:"使用不同食物管理角色的营养。",
+    steps:["寻找食物。","识别植物和果实。","确认食物是否可以食用。","查看烹饪信息。","检查营养状态。"],tip:"不要食用无法识别的植物。"},
+   {title:"建造第一个基地",intro:"准备一个可以休息的地方。",
+    steps:["选择合适的位置。","检查所需材料。","查看建筑菜单。","准备休息区域。","增加储存和供水设施。"],tip:"从小型基地开始。"},
+   {title:"探索准备",intro:"出发前检查携带物品。",
+    steps:["查看地图和位置。","检查食物和水。","准备必要工具。","确认目的地。","记住返回路线。"],tip:"持续确认当前位置和路线。"}
+  ]
+ }
 };
 
-/* -------------------------
+/* ==========================================
    ITEM DATABASE
-------------------------- */
+========================================== */
 
-const data = [
+const ITEMS = [
+ ["stick","resources","🪵","막대기","Stick","棒","木棍","다양한 제작에 사용하는 기본 자원.","A basic crafting resource."],
+ ["stone","resources","🪨","돌","Stone","石","石头","도구 제작에 사용하는 기본 자원.","A basic resource for tools."],
+ ["stone-blade","tools","🔪","돌 칼날","Stone Blade","石の刃","石刀刃","돌을 가공해 만드는 도구입니다.","A tool made by processing stone."],
+ ["small-fire","building","🔥","작은 불","Small Fire","小さな火","小型火堆","요리와 생존 활동에 사용합니다.","Used for cooking and survival."],
+ ["fishing-rod","tools","🎣","낚싯대","Fishing Rod","釣り竿","钓鱼竿","낚시에 사용하는 도구입니다.","A tool used for fishing."],
+ ["bamboo-fishing-rod","tools","🎣","대나무 낚싯대","Bamboo Fishing Rod","竹の釣り竿","竹制钓鱼竿","대나무로 만든 낚싯대입니다.","A fishing rod made with bamboo."],
+ ["fish-hook","tools","🪝","낚시 바늘","Fish Hook","釣り針","鱼钩","낚시에 사용하는 부품입니다.","A fishing accessory."],
+ ["bone-hook","tools","🪝","뼈 낚시 바늘","Bone Hook","骨の釣り針","骨制鱼钩","뼈를 활용한 낚시 바늘입니다.","A hook made using bone."],
+ ["hand-drill","tools","🪵","손 비빔식 불 피우개","Hand Drill","ハンドドリル","手摇钻","불씨를 만드는 도구입니다.","A tool for creating an ember."],
+ ["torch","tools","🔥","횃불","Torch","たいまつ","火把","주변을 밝히는 광원입니다.","A portable light source."],
+ ["coconut-bidon","tools","🥥","코코넛 물통","Coconut Bidon","ココナッツ水筒","椰子水壶","물을 담는 용기입니다.","A container for carrying water."],
+ ["coconut-bowl","tools","🥥","코코넛 그릇","Coconut Bowl","ココナッツの器","椰子碗","코코넛으로 만든 그릇입니다.","A bowl made using coconut."],
+ ["bamboo-bowl","tools","🎋","대나무 그릇","Bamboo Bowl","竹の器","竹碗","대나무로 만든 그릇입니다.","A bowl made using bamboo."],
+ ["wooden-spoon","tools","🥄","나무 숟가락","Wooden Spoon","木のスプーン","木勺","음식을 다룰 때 사용하는 도구입니다.","A utensil for handling food."],
+ ["long-stick","resources","🌳","긴 막대기","Long Stick","長い棒","长木棍","제작과 건축에 활용되는 자원입니다.","A resource for crafting and building."],
+ ["rope","resources","🪢","밧줄","Rope","ロープ","绳子","제작과 건축에 활용되는 재료입니다.","A crafting and building material."],
+ ["feather","resources","🪶","깃털","Feather","羽","羽毛","정글에서 얻을 수 있는 자연 재료입니다.","A natural jungle resource."],
+ ["bone","resources","🦴","뼈","Bone","骨","骨头","일부 제작에 활용하는 재료입니다.","A material used in some crafting."],
+ ["ash","resources","⚫","재","Ash","灰","灰烬","불을 사용한 뒤 얻을 수 있는 자원입니다.","A resource associated with fire."],
+ ["charcoal","resources","⚫","숯","Charcoal","木炭","木炭","불과 관련된 자원입니다.","A resource related to fire."],
+ ["bamboo","resources","🎋","대나무","Bamboo","竹","竹子","도구와 건축에 활용되는 자원입니다.","A resource for tools and structures."],
+ ["banana","plants","🍌","바나나","Banana","バナナ","香蕉","정글에서 찾을 수 있는 열매입니다.","A fruit found in the jungle."],
+ ["coconut","plants","🥥","코코넛","Coconut","ココナッツ","椰子","음식과 용기로 활용할 수 있는 열매입니다.","A fruit with several uses."],
+ ["mushroom","plants","🍄","버섯","Mushroom","キノコ","蘑菇","종류를 확인해야 하는 야생 버섯입니다.","A wild mushroom; identify its type."],
+ ["wild-plant","plants","🌿","야생 식물","Wild Plant","野生植物","野生植物","종류에 따라 특징이 다릅니다.","Properties depend on the species."],
+ ["fish","food","🐟","물고기","Fish","魚","鱼","물가에서 얻을 수 있는 식량입니다.","A food source found near water."],
+ ["cooked-fish","food","🍽️","구운 생선","Cooked Fish","焼き魚","烤鱼","조리한 생선 음식입니다.","Fish prepared by cooking."],
+ ["cooked-meat","food","🍖","구운 고기","Cooked Meat","焼いた肉","熟肉","조리한 고기 음식입니다.","Meat prepared by cooking."],
+ ["shelter","building","🏕️","대피처","Shelter","シェルター","庇护所","휴식과 보호를 위한 장소입니다.","A place for rest and protection."],
+ ["bed","building","🛏️","침대","Bed","ベッド","床","휴식과 수면에 사용하는 구조물입니다.","A structure for resting and sleeping."],
+ ["campfire","building","🔥","모닥불","Campfire","キャンプファイヤー","营火","야외에서 사용하는 불 시설입니다.","An outdoor fire structure."],
+ ["water-collector","building","💧","물 수집 시설","Water Collector","集水設備","集水器","물을 모으는 시설입니다.","A structure used to collect water."],
+ ["storage","building","📦","보관 시설","Storage","収納設備","储存设施","아이템을 보관하는 시설입니다.","A structure for storing items."]
+].map(x => ({
+ id:x[0],cat:x[1],emoji:x[2],
+ name:{ko:x[3],en:x[4],ja:x[5],zh:x[6]},
+ desc:{ko:x[7],en:x[8],ja:x[7],zh:x[8]}
+}));
 
-  /* ORIGINAL ITEMS */
-
-  {
-    id: "stick",
-    cat: "resources",
-    emoji: "🪵",
-    name: {
-      ko: "막대기",
-      en: "Stick",
-      ja: "棒",
-      zh: "木棍"
-    },
-    desc: {
-      ko: "다양한 제작과 건축에 활용되는 기본 자원입니다.",
-      en: "A basic resource used for crafting and building.",
-      ja: "クラフトや建築に使う基本的な資源です。",
-      zh: "用于制作和建造的基础资源。"
-    }
-  },
-
-  {
-    id: "stone",
-    cat: "resources",
-    emoji: "🪨",
-    name: {
-      ko: "돌",
-      en: "Stone",
-      ja: "石",
-      zh: "石头"
-    },
-    desc: {
-      ko: "여러 도구를 만드는 데 사용하는 기본 자원입니다.",
-      en: "A basic resource used to make different tools.",
-      ja: "さまざまな道具の材料になる資源です。",
-      zh: "用于制作各种工具的基础资源。"
-    }
-  },
-
-  {
-    id: "stone-blade",
-    cat: "tools",
-    emoji: "🔪",
-    name: {
-      ko: "돌 칼날",
-      en: "Stone Blade",
-      ja: "石の刃",
-      zh: "石刀刃"
-    },
-    desc: {
-      ko: "돌을 가공해 만드는 기본적인 도구입니다.",
-      en: "A basic tool made by processing stone.",
-      ja: "石を加工して作る基本的な道具です。",
-      zh: "通过加工石头制作的基础工具。"
-    }
-  },
-
-  {
-    id: "small-fire",
-    cat: "building",
-    emoji: "🔥",
-    name: {
-      ko: "작은 불",
-      en: "Small Fire",
-      ja: "小さな火",
-      zh: "小型火堆"
-    },
-    desc: {
-      ko: "요리와 불을 이용한 생존 활동에 사용됩니다.",
-      en: "Used for cooking and other survival activities.",
-      ja: "料理などのサバイバル活動に使います。",
-      zh: "用于烹饪等生存活动。"
-    }
-  },
-
-  /* TOOLS */
-
-  {
-    id: "fishing-rod",
-    cat: "tools",
-    emoji: "🎣",
-    name: {
-      ko: "낚싯대",
-      en: "Fishing Rod",
-      ja: "釣り竿",
-      zh: "钓鱼竿"
-    },
-    desc: {
-      ko: "물고기를 잡을 때 사용하는 도구입니다.",
-      en: "A tool used for fishing.",
-      ja: "魚を釣るための道具です。",
-      zh: "用于钓鱼的工具。"
-    }
-  },
-
-  {
-    id: "bamboo-fishing-rod",
-    cat: "tools",
-    emoji: "🎣",
-    name: {
-      ko: "대나무 낚싯대",
-      en: "Bamboo Fishing Rod",
-      ja: "竹の釣り竿",
-      zh: "竹制钓鱼竿"
-    },
-    desc: {
-      ko: "대나무를 활용한 낚싯대입니다.",
-      en: "A fishing rod made using bamboo.",
-      ja: "竹を利用した釣り竿です。",
-      zh: "使用竹子制作的钓鱼竿。"
-    }
-  },
-
-  {
-    id: "fish-hook",
-    cat: "tools",
-    emoji: "🪝",
-    name: {
-      ko: "낚시 바늘",
-      en: "Fish Hook",
-      ja: "釣り針",
-      zh: "鱼钩"
-    },
-    desc: {
-      ko: "낚시를 할 때 사용하는 부품입니다.",
-      en: "A component used for fishing.",
-      ja: "釣りに使う部品です。",
-      zh: "用于钓鱼的部件。"
-    }
-  },
-
-  {
-    id: "bone-hook",
-    cat: "tools",
-    emoji: "🪝",
-    name: {
-      ko: "뼈 낚시 바늘",
-      en: "Bone Hook",
-      ja: "骨の釣り針",
-      zh: "骨制鱼钩"
-    },
-    desc: {
-      ko: "뼈를 활용한 낚시 바늘입니다.",
-      en: "A fishing hook made using bone.",
-      ja: "骨を利用した釣り針です。",
-      zh: "利用骨头制作的鱼钩。"
-    }
-  },
-
-  {
-    id: "hand-drill",
-    cat: "tools",
-    emoji: "🪵",
-    name: {
-      ko: "손 비빔식 불 피우개",
-      en: "Hand Drill",
-      ja: "ハンドドリル",
-      zh: "手摇钻"
-    },
-    desc: {
-      ko: "불씨를 만드는 데 사용하는 도구입니다.",
-      en: "A tool used to create an ember.",
-      ja: "火種を作るための道具です。",
-      zh: "用于产生火种的工具。"
-    }
-  },
-
-  {
-    id: "hand-drill-plank",
-    cat: "tools",
-    emoji: "🪵",
-    name: {
-      ko: "판자 불 피우개",
-      en: "Hand Drill Plank",
-      ja: "板のハンドドリル",
-      zh: "木板手摇钻"
-    },
-    desc: {
-      ko: "판자를 이용하는 불 피우기 도구입니다.",
-      en: "A fire-starting tool using a plank.",
-      ja: "板を使う火起こし道具です。",
-      zh: "使用木板的生火工具。"
-    }
-  },
-
-  {
-    id: "tribal-firestarter",
-    cat: "tools",
-    emoji: "🔥",
-    name: {
-      ko: "부족민 불 피우개",
-      en: "Tribal Firestarter",
-      ja: "部族の火起こし道具",
-      zh: "部落生火工具"
-    },
-    desc: {
-      ko: "게임에 등장하는 불 피우기 도구입니다.",
-      en: "A fire-starting tool in the game.",
-      ja: "ゲームに登場する火起こし道具です。",
-      zh: "游戏中出现的生火工具。"
-    }
-  },
-
-  {
-    id: "torch",
-    cat: "tools",
-    emoji: "🔥",
-    name: {
-      ko: "횃불",
-      en: "Torch",
-      ja: "たいまつ",
-      zh: "火把"
-    },
-    desc: {
-      ko: "주변을 밝히는 휴대용 광원입니다.",
-      en: "A portable light source.",
-      ja: "周囲を照らす携帯用の明かりです。",
-      zh: "用于照亮周围的便携光源。"
-    }
-  },
-
-  {
-    id: "bamboo-torch",
-    cat: "tools",
-    emoji: "🎋",
-    name: {
-      ko: "대나무 횃불",
-      en: "Bamboo Torch",
-      ja: "竹のたいまつ",
-      zh: "竹火把"
-    },
-    desc: {
-      ko: "대나무를 활용한 광원입니다.",
-      en: "A light source made using bamboo.",
-      ja: "竹を利用した明かりです。",
-      zh: "使用竹子制作的光源。"
-    }
-  },
-
-  {
-    id: "coconut-bidon",
-    cat: "tools",
-    emoji: "🥥",
-    name: {
-      ko: "코코넛 물통",
-      en: "Coconut Bidon",
-      ja: "ココナッツ水筒",
-      zh: "椰子水壶"
-    },
-    desc: {
-      ko: "물을 담아 운반하는 용기입니다.",
-      en: "A container for carrying water.",
-      ja: "水を入れて運ぶ容器です。",
-      zh: "用于装水和携带水的容器。"
-    }
-  },
-
-  {
-    id: "bidon",
-    cat: "tools",
-    emoji: "🫙",
-    name: {
-      ko: "물통",
-      en: "Bidon",
-      ja: "水筒",
-      zh: "水壶"
-    },
-    desc: {
-      ko: "물을 보관하고 운반하는 용기입니다.",
-      en: "A container for storing and carrying water.",
-      ja: "水を保存して運ぶ容器です。",
-      zh: "用于储存和携带水的容器。"
-    }
-  },
-
-  {
-    id: "coconut-bowl",
-    cat: "tools",
-    emoji: "🥥",
-    name: {
-      ko: "코코넛 그릇",
-      en: "Coconut Bowl",
-      ja: "ココナッツの器",
-      zh: "椰子碗"
-    },
-    desc: {
-      ko: "물을 모으거나 재료를 담는 그릇입니다.",
-      en: "A bowl for collecting water or holding ingredients.",
-      ja: "水を集めたり材料を入れたりする器です。",
-      zh: "用于收集水或盛放材料的碗。"
-    }
-  },
-
-  {
-    id: "bamboo-bowl",
-    cat: "tools",
-    emoji: "🎋",
-    name: {
-      ko: "대나무 그릇",
-      en: "Bamboo Bowl",
-      ja: "竹の器",
-      zh: "竹碗"
-    },
-    desc: {
-      ko: "대나무로 만든 그릇입니다.",
-      en: "A bowl made from bamboo.",
-      ja: "竹で作られた器です。",
-      zh: "用竹子制作的碗。"
-    }
-  },
-
-  {
-    id: "wooden-spoon",
-    cat: "tools",
-    emoji: "🥄",
-    name: {
-      ko: "나무 숟가락",
-      en: "Wooden Spoon",
-      ja: "木のスプーン",
-      zh: "木勺"
-    },
-    desc: {
-      ko: "음식과 재료를 다룰 때 사용하는 도구입니다.",
-      en: "A utensil for handling food and ingredients.",
-      ja: "食べ物や材料を扱う道具です。",
-      zh: "用于处理食物和材料的器具。"
-    }
-  },
-
-  /* RESOURCES */
-
-  {
-    id: "long-stick",
-    cat: "resources",
-    emoji: "🌳",
-    name: {
-      ko: "긴 막대기",
-      en: "Long Stick",
-      ja: "長い棒",
-      zh: "长木棍"
-    },
-    desc: {
-      ko: "여러 제작과 건축에 활용되는 긴 자원입니다.",
-      en: "A long resource used in crafting and building.",
-      ja: "クラフトや建築に使う長い資源です。",
-      zh: "用于制作和建造的长型资源。"
-    }
-  },
-
-  {
-    id: "rope",
-    cat: "resources",
-    emoji: "🪢",
-    name: {
-      ko: "밧줄",
-      en: "Rope",
-      ja: "ロープ",
-      zh: "绳子"
-    },
-    desc: {
-      ko: "다양한 제작과 건축에 활용되는 재료입니다.",
-      en: "A material used in many crafting and building tasks.",
-      ja: "さまざまなクラフトや建築に使う材料です。",
-      zh: "用于多种制作和建造活动的材料。"
-    }
-  },
-
-  {
-    id: "feather",
-    cat: "resources",
-    emoji: "🪶",
-    name: {
-      ko: "깃털",
-      en: "Feather",
-      ja: "羽",
-      zh: "羽毛"
-    },
-    desc: {
-      ko: "정글에서 얻을 수 있는 자연 재료입니다.",
-      en: "A natural material found in the jungle.",
-      ja: "ジャングルで見つかる自然素材です。",
-      zh: "在丛林中可以找到的天然材料。"
-    }
-  },
-
-  {
-    id: "bone",
-    cat: "resources",
-    emoji: "🦴",
-    name: {
-      ko: "뼈",
-      en: "Bone",
-      ja: "骨",
-      zh: "骨头"
-    },
-    desc: {
-      ko: "일부 제작에 활용할 수 있는 재료입니다.",
-      en: "A material used in certain crafting recipes.",
-      ja: "一部のクラフトに使う材料です。",
-      zh: "可用于部分制作配方的材料。"
-    }
-  },
-
-  {
-    id: "ash",
-    cat: "resources",
-    emoji: "灰",
-    name: {
-      ko: "재",
-      en: "Ash",
-      ja: "灰",
-      zh: "灰烬"
-    },
-    desc: {
-      ko: "불을 사용한 뒤 얻을 수 있는 자원입니다.",
-      en: "A resource obtained after using a fire.",
-      ja: "火を使った後に得られる資源です。",
-      zh: "使用火堆后可以获得的资源。"
-    }
-  },
-
-  {
-    id: "charcoal",
-    cat: "resources",
-    emoji: "⚫",
-    name: {
-      ko: "숯",
-      en: "Charcoal",
-      ja: "木炭",
-      zh: "木炭"
-    },
-    desc: {
-      ko: "불과 관련된 활동에서 얻을 수 있는 자원입니다.",
-      en: "A resource associated with fire-related activities.",
-      ja: "火に関係する活動で得られる資源です。",
-      zh: "与火相关活动有关的资源。"
-    }
-  },
-
-  {
-    id: "bamboo",
-    cat: "resources",
-    emoji: "🎋",
-    name: {
-      ko: "대나무",
-      en: "Bamboo",
-      ja: "竹",
-      zh: "竹子"
-    },
-    desc: {
-      ko: "도구와 건축물에 활용되는 식물 자원입니다.",
-      en: "A plant resource used for tools and structures.",
-      ja: "道具や建築に使う植物資源です。",
-      zh: "用于制作工具和建筑的植物资源。"
-    }
-  },
-
-  /* PLANTS */
-
-  {
-    id: "banana",
-    cat: "plants",
-    emoji: "🍌",
-    name: {
-      ko: "바나나",
-      en: "Banana",
-      ja: "バナナ",
-      zh: "香蕉"
-    },
-    desc: {
-      ko: "정글에서 찾을 수 있는 열매입니다.",
-      en: "A fruit that can be found in the jungle.",
-      ja: "ジャングルで見つかる果物です。",
-      zh: "可以在丛林中找到的水果。"
-    }
-  },
-
-  {
-    id: "coconut",
-    cat: "plants",
-    emoji: "🥥",
-    name: {
-      ko: "코코넛",
-      en: "Coconut",
-      ja: "ココナッツ",
-      zh: "椰子"
-    },
-    desc: {
-      ko: "음식과 여러 용도로 활용할 수 있는 열매입니다.",
-      en: "A fruit with several possible uses.",
-      ja: "食べ物やさまざまな用途に使える果物です。",
-      zh: "可以用于食物和其他用途的果实。"
-    }
-  },
-
-  {
-    id: "mushroom",
-    cat: "plants",
-    emoji: "🍄",
-    name: {
-      ko: "버섯",
-      en: "Mushroom",
-      ja: "キノコ",
-      zh: "蘑菇"
-    },
-    desc: {
-      ko: "정글에서 발견할 수 있는 버섯입니다. 종류를 확인하세요.",
-      en: "A mushroom found in the jungle. Check its type.",
-      ja: "ジャングルで見つかるキノコです。種類を確認してください。",
-      zh: "在丛林中发现的蘑菇，请确认种类。"
-    }
-  },
-
-  {
-    id: "unknown-herb",
-    cat: "plants",
-    emoji: "🌿",
-    name: {
-      ko: "야생 식물",
-      en: "Wild Plant",
-      ja: "野生植物",
-      zh: "野生植物"
-    },
-    desc: {
-      ko: "정글에서 발견되는 식물입니다. 효과는 종류에 따라 다릅니다.",
-      en: "A plant found in the jungle. Effects depend on the species.",
-      ja: "ジャングルで見つかる植物です。効果は種類によって異なります。",
-      zh: "在丛林中发现的植物，效果取决于种类。"
-    }
-  },
-
-  {
-    id: "flower",
-    cat: "plants",
-    emoji: "🌺",
-    name: {
-      ko: "꽃",
-      en: "Flower",
-      ja: "花",
-      zh: "花"
-    },
-    desc: {
-      ko: "정글 환경에서 볼 수 있는 식물입니다.",
-      en: "A plant found in the jungle environment.",
-      ja: "ジャングルの環境で見られる植物です。",
-      zh: "丛林环境中可以看到的植物。"
-    }
-  },
-
-  /* FOOD */
-
-  {
-    id: "fish",
-    cat: "food",
-    emoji: "🐟",
-    name: {
-      ko: "물고기",
-      en: "Fish",
-      ja: "魚",
-      zh: "鱼"
-    },
-    desc: {
-      ko: "강과 물가에서 얻을 수 있는 식량입니다.",
-      en: "A food source found in rivers and waters.",
-      ja: "川や水辺で得られる食料です。",
-      zh: "可以在河流和水边获得的食物。"
-    }
-  },
-
-  {
-    id: "cooked-fish",
-    cat: "food",
-    emoji: "🍽️",
-    name: {
-      ko: "구운 생선",
-      en: "Cooked Fish",
-      ja: "焼き魚",
-      zh: "烤鱼"
-    },
-    desc: {
-      ko: "생선을 조리한 음식입니다.",
-      en: "Fish prepared by cooking.",
-      ja: "魚を調理した食べ物です。",
-      zh: "经过烹饪的鱼类食物。"
-    }
-  },
-
-  {
-    id: "cooked-meat",
-    cat: "food",
-    emoji: "🍖",
-    name: {
-      ko: "구운 고기",
-      en: "Cooked Meat",
-      ja: "焼いた肉",
-      zh: "熟肉"
-    },
-    desc: {
-      ko: "고기를 조리한 음식입니다.",
-      en: "Meat prepared by cooking.",
-      ja: "肉を調理した食べ物です。",
-      zh: "经过烹饪的肉类食物。"
-    }
-  },
-
-  {
-    id: "coconut-water",
-    cat: "food",
-    emoji: "🥥",
-    name: {
-      ko: "코코넛 물",
-      en: "Coconut Water",
-      ja: "ココナッツウォーター",
-      zh: "椰子水"
-    },
-    desc: {
-      ko: "코코넛에서 얻는 음료입니다.",
-      en: "A drink obtained from a coconut.",
-      ja: "ココナッツから得られる飲み物です。",
-      zh: "从椰子中获得的饮品。"
-    }
-  },
-
-  /* BUILDING */
-
-  {
-    id: "shelter",
-    cat: "building",
-    emoji: "🏕️",
-    name: {
-      ko: "대피처",
-      en: "Shelter",
-      ja: "シェルター",
-      zh: "庇护所"
-    },
-    desc: {
-      ko: "정글에서 휴식을 취하고 몸을 보호하는 장소입니다.",
-      en: "A place to rest and protect yourself in the jungle.",
-      ja: "ジャングルで休息し身を守る場所です。",
-      zh: "在丛林中休息和保护自己的地方。"
-    }
-  },
-
-  {
-    id: "bed",
-    cat: "building",
-    emoji: "🛏️",
-    name: {
-      ko: "침대",
-      en: "Bed",
-      ja: "ベッド",
-      zh: "床"
-    },
-    desc: {
-      ko: "휴식과 수면에 사용하는 구조물입니다.",
-      en: "A structure used for resting and sleeping.",
-      ja: "休息や睡眠に使う構造物です。",
-      zh: "用于休息和睡眠的建筑物。"
-    }
-  },
-
-  {
-    id: "campfire",
-    cat: "building",
-    emoji: "🔥",
-    name: {
-      ko: "모닥불",
-      en: "Campfire",
-      ja: "キャンプファイヤー",
-      zh: "营火"
-    },
-    desc: {
-      ko: "야외에서 불을 사용하는 생존 시설입니다.",
-      en: "An outdoor fire structure for survival.",
-      ja: "屋外で火を使うための施設です。",
-      zh: "用于户外生存的火堆设施。"
-    }
-  },
-
-  {
-    id: "water-collector",
-    cat: "building",
-    emoji: "💧",
-    name: {
-      ko: "물 수집 시설",
-      en: "Water Collector",
-      ja: "集水設備",
-      zh: "集水器"
-    },
-    desc: {
-      ko: "물을 모으는 데 사용하는 시설입니다.",
-      en: "A structure used to collect water.",
-      ja: "水を集めるための設備です。",
-      zh: "用于收集水的设施。"
-    }
-  },
-
-  {
-    id: "storage",
-    cat: "building",
-    emoji: "📦",
-    name: {
-      ko: "보관 시설",
-      en: "Storage",
-      ja: "収納設備",
-      zh: "储存设施"
-    },
-    desc: {
-      ko: "아이템을 정리하고 보관하는 시설입니다.",
-      en: "A structure for organizing and storing items.",
-      ja: "アイテムを整理して保管する設備です。",
-      zh: "用于整理和储存物品的设施。"
-    }
-  }
-
-];
-
-/* -------------------------
+/* ==========================================
    APP STATE
-------------------------- */
+========================================== */
 
 let lang = "ko";
+let page = "home";
 let category = "all";
-let selectedItem = null;
 
-/* -------------------------
-   DOM HELPERS
-------------------------- */
+/* ==========================================
+   HELPERS
+========================================== */
 
-const $ = selector => document.querySelector(selector);
+const $ = s => document.querySelector(s);
 
-const safeText = value =>
-  String(value ?? "")
-    .replaceAll("&", "&amp;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;")
-    .replaceAll('"', "&quot;")
-    .replaceAll("'", "&#039;");
+function text(value) {
+ return String(value ?? "").replace(/[&<>"']/g, c => ({
+  "&":"&amp;","<":"&lt;",">":"&gt;",
+  '"':"&quot;","'":"&#39;"
+ }[c]));
+}
 
 function itemName(item) {
-  return item.name[lang] || item.name.ko;
+ return item.name[lang] || item.name.ko;
 }
 
-function itemDescription(item) {
-  return item.desc[lang] || item.desc.ko;
+function itemDesc(item) {
+ return item.desc[lang] || item.desc.ko;
 }
 
-/* -------------------------
-   CATEGORY BUTTONS
-------------------------- */
+/* ==========================================
+   EXTRA STYLES
+========================================== */
 
-function renderCategories() {
-  const w = words[lang];
+function installStyles() {
+ if ($("#wikiExtraStyles")) return;
 
-  const categories = [
-    "all",
-    "tools",
-    "resources",
-    "plants",
-    "food",
-    "building",
-    "weapons"
+ const style = document.createElement("style");
+ style.id = "wikiExtraStyles";
+ style.textContent = `
+  .wiki-nav {
+   display:flex;flex-wrap:wrap;gap:8px;
+   margin:18px 0;
+  }
+  .wiki-nav button,.guide-card button {
+   cursor:pointer;border:1px solid #45624b;
+   background:#18271d;color:inherit;
+   border-radius:10px;padding:10px 14px;
+  }
+  .wiki-nav button.active {
+   background:#326b40;border-color:#62a875;
+  }
+  .guide-grid {
+   display:grid;
+   grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+   gap:14px;margin:18px 0;
+  }
+  .guide-card {
+   background:#17251c;
+   border:1px solid #36523d;
+   border-radius:14px;padding:18px;
+  }
+  .guide-card h3 {margin-top:0}
+  .guide-card p {line-height:1.7}
+  .guide-article {
+   background:#17251c;
+   border:1px solid #36523d;
+   border-radius:14px;padding:20px;
+   margin:14px 0;line-height:1.8;
+  }
+  .guide-article li {margin:10px 0}
+  .wiki-section {margin:22px 0}
+  .wiki-hidden {display:none!important}
+  .guide-tip {
+   padding:14px;border-radius:10px;
+   background:#263b2b;margin-top:18px;
+  }
+  .wiki-home-card {
+   padding:18px;border-radius:14px;
+   background:#17251c;border:1px solid #36523d;
+   margin:12px 0;
+  }
+ `;
+ document.head.appendChild(style);
+}
+
+/* ==========================================
+   NAVIGATION
+========================================== */
+
+function ensureNavigation() {
+ if ($("#wikiNavigation")) return;
+
+ const nav = document.createElement("nav");
+ nav.id = "wikiNavigation";
+ nav.className = "wiki-nav";
+
+ const hero = $("#heroTitle");
+ const anchor = hero?.parentElement || $("#listTitle");
+
+ if (anchor) {
+  anchor.insertAdjacentElement("afterend", nav);
+ } else {
+  document.body.prepend(nav);
+ }
+
+ const area = document.createElement("section");
+ area.id = "wikiMain";
+ nav.insertAdjacentElement("afterend", area);
+}
+
+function renderNavigation() {
+ const w = LANG[lang];
+ $("#wikiNavigation").innerHTML = `
+  <button data-page="home" class="${page==="home"?"active":""}">${text(w.home)}</button>
+  <button data-page="guide" class="${page==="guide"?"active":""}">${text(w.guide)}</button>
+  <button data-page="items" class="${page==="items"?"active":""}">${text(w.items)}</button>
+ `;
+}
+
+/* ==========================================
+   HOME
+========================================== */
+
+function renderHome() {
+ const w = LANG[lang];
+
+ $("#wikiMain").innerHTML = `
+  <section class="wiki-section">
+   <div class="wiki-home-card">
+    <h2>🌴 ${text(w.title)}</h2>
+    <p>${text(w.subtitle)}</p>
+    <p>${ITEMS.length} items · ${w.guides.length} guides</p>
+   </div>
+
+   <h2>📖 ${text(w.guide)}</h2>
+   <div class="guide-grid">
+    ${w.guides.map((g,i)=>`
+     <article class="guide-card">
+      <h3>${i+1}. ${text(g.title)}</h3>
+      <p>${text(g.intro)}</p>
+      <button data-guide="${i}">${text(w.read)} →</button>
+     </article>
+    `).join("")}
+   </div>
+
+   <div class="wiki-home-card">
+    <h2>🎒 ${text(w.items)}</h2>
+    <p>${ITEMS.length}개의 아이템 정보를 확인할 수 있습니다.</p>
+    <button data-open-items="true">${text(w.items)} →</button>
+   </div>
+  </section>
+ `;
+}
+
+/* ==========================================
+   SURVIVAL GUIDE
+========================================== */
+
+function showGuide(index) {
+ const w = LANG[lang];
+ const guide = w.guides[index];
+
+ if (!guide) return;
+
+ page = "guide";
+ renderNavigation();
+
+ $("#wikiMain").innerHTML = `
+  <article class="guide-article">
+   <button data-guide-back="true">← ${text(w.back)}</button>
+   <h1>📖 ${text(guide.title)}</h1>
+   <p>${text(guide.intro)}</p>
+   <h2>따라 하기</h2>
+   <ol>
+    ${guide.steps.map(step=>`<li>${text(step)}</li>`).join("")}
+   </ol>
+   <div class="guide-tip">
+    <strong>💡 TIP</strong>
+    <p>${text(guide.tip)}</p>
+   </div>
+   <p>${text(w.notice)}</p>
+  </article>
+ `;
+}
+
+/* ==========================================
+   ITEM GUIDE
+========================================== */
+
+function renderItemPage() {
+ const w = LANG[lang];
+
+ $("#wikiMain").innerHTML = `
+  <section class="wiki-section">
+   <h2>🎒 ${text(w.items)}</h2>
+   <input id="wikiSearch" placeholder="${text(w.search)}">
+   <div class="wiki-nav" id="wikiCategories"></div>
+   <p id="wikiCount"></p>
+   <div class="guide-grid" id="wikiItemList"></div>
+  </section>
+ `;
+
+ const cats = ["all","tools","resources","plants","food","building","weapons"];
+
+ $("#wikiCategories").innerHTML = cats.map(c=>`
+  <button data-category="${c}" class="${category===c?"active":""}">
+   ${text(w[c])}
+  </button>
+ `).join("");
+
+ renderItemList();
+}
+
+function renderItemList() {
+ const query = ($("#wikiSearch")?.value || "").trim().toLowerCase();
+
+ const filtered = ITEMS.filter(item => {
+  const matchesCategory =
+   category === "all" || item.cat === category;
+
+  const values = [
+   item.name.ko,item.name.en,item.name.ja,item.name.zh,
+   item.desc.ko,item.desc.en,item.desc.ja,item.desc.zh
   ];
 
-  $("#categories").innerHTML = categories.map(key => `
-    <button
-      type="button"
-      data-cat="${key}"
-      class="${category === key ? "active" : ""}">
-      ${safeText(w[key])}
-    </button>
-  `).join("");
-}
+  const matchesSearch = values.join(" ").toLowerCase().includes(query);
 
-/* -------------------------
-   ITEM LIST
-------------------------- */
+  return matchesCategory && matchesSearch;
+ });
 
-function renderItems() {
-  const w = words[lang];
-  const query = $("#search").value.trim().toLowerCase();
+ $("#wikiCount").textContent = `${filtered.length} items`;
 
-  const filtered = data.filter(item => {
-    const matchesCategory =
-      category === "all" || item.cat === category;
-
-    const searchText = [
-      item.name.ko,
-      item.name.en,
-      item.name.ja,
-      item.name.zh,
-      item.desc.ko,
-      item.desc.en,
-      item.desc.ja,
-      item.desc.zh
-    ].join(" ").toLowerCase();
-
-    const matchesSearch = searchText.includes(query);
-
-    return matchesCategory && matchesSearch;
-  });
-
-  $("#count").textContent =
-    `${filtered.length} ${w.count}`;
-
-  if (filtered.length === 0) {
-    $("#items").innerHTML = `
-      <p class="empty">${safeText(w.empty)}</p>
-    `;
-    return;
-  }
-
-  $("#items").innerHTML = filtered.map(item => `
-    <article class="item" data-item="${item.id}">
-      <div class="emoji">${item.emoji}</div>
-
-      <h3>${safeText(itemName(item))}</h3>
-
-      <p>${safeText(itemDescription(item))}</p>
-
-      <button
-        type="button"
-        data-id="${item.id}">
-        ${safeText(w.more)} →
-      </button>
+ $("#wikiItemList").innerHTML = filtered.length
+  ? filtered.map(item=>`
+    <article class="guide-card">
+     <div style="font-size:32px">${item.emoji}</div>
+     <h3>${text(itemName(item))}</h3>
+     <p>${text(itemDesc(item))}</p>
+     <button data-item="${item.id}">${text(LANG[lang].read)} →</button>
     </article>
-  `).join("");
+   `).join("")
+  : `<p>${text(LANG[lang].empty)}</p>`;
 }
 
-/* -------------------------
-   DETAIL VIEW
-------------------------- */
+function showItem(id) {
+ const item = ITEMS.find(x=>x.id===id);
+ if (!item) return;
 
-function showDetail(id) {
-  const item = data.find(entry => entry.id === id);
+ const w = LANG[lang];
 
-  if (!item) return;
-
-  selectedItem = id;
-
-  const w = words[lang];
-
-  $("#detail").innerHTML = `
-    <div class="detail-content">
-
-      <div class="detail-emoji">
-        ${item.emoji}
-      </div>
-
-      <h2>${safeText(itemName(item))}</h2>
-
-      <h3>${safeText(w.description)}</h3>
-
-      <p>${safeText(itemDescription(item))}</p>
-
-      <h3>${safeText(w.crafting)}</h3>
-
-      <p>${safeText(w.verify)}</p>
-
-      <h3>${safeText(w.location)}</h3>
-
-      <p>${safeText(w.verify)}</p>
-
-      <h3>${safeText(w.note)}</h3>
-
-      <p>
-        Green Hell Wiki Fan Project
-      </p>
-
-      <button id="backButton" type="button">
-        ← ${safeText(w.back)}
-      </button>
-
-    </div>
-  `;
-
-  $("#detail").classList.remove("hidden");
-
-  $("#backButton").addEventListener("click", () => {
-    selectedItem = null;
-    $("#detail").classList.add("hidden");
-  });
-
-  $("#detail").scrollIntoView({
-    behavior: "smooth",
-    block: "start"
-  });
+ $("#wikiMain").innerHTML = `
+  <article class="guide-article">
+   <button data-item-back="true">← ${text(w.back)}</button>
+   <h1>${item.emoji} ${text(itemName(item))}</h1>
+   <h2>${text(w.description)}</h2>
+   <p>${text(itemDesc(item))}</p>
+   <h2>${text(w.recipe)}</h2>
+   <p>${text(w.notice)}</p>
+   <h2>${text(w.location)}</h2>
+   <p>${text(w.notice)}</p>
+  </article>
+ `;
 }
 
-/* -------------------------
+/* ==========================================
+   EVENTS
+========================================== */
+
+document.addEventListener("click", event => {
+ const pageButton = event.target.closest("[data-page]");
+ if (pageButton) {
+  page = pageButton.dataset.page;
+  render();
+  return;
+ }
+
+ const guideButton = event.target.closest("[data-guide]");
+ if (guideButton) {
+  showGuide(Number(guideButton.dataset.guide));
+  return;
+ }
+
+ if (event.target.closest("[data-guide-back]")) {
+  page = "guide";
+  render();
+  return;
+ }
+
+ const itemButton = event.target.closest("[data-item]");
+ if (itemButton) {
+  showItem(itemButton.dataset.item);
+  return;
+ }
+
+ if (event.target.closest("[data-item-back]")) {
+  page = "items";
+  render();
+  return;
+ }
+
+ const catButton = event.target.closest("[data-category]");
+ if (catButton) {
+  category = catButton.dataset.category;
+  renderItemPage();
+  return;
+ }
+
+ if (event.target.closest("[data-open-items]")) {
+  page = "items";
+  render();
+ }
+});
+
+document.addEventListener("input", event => {
+ if (event.target.id === "wikiSearch") {
+  renderItemList();
+ }
+});
+
+/* ==========================================
    LANGUAGE
-------------------------- */
+========================================== */
 
 function renderLanguage() {
-  const w = words[lang];
+ const w = LANG[lang];
 
-  $("#heroTitle").textContent = w.title;
-  $("#heroText").textContent = w.sub;
-  $("#search").placeholder = w.search;
-  $("#listTitle").textContent = w.list;
+ $("#heroTitle").textContent = w.title;
+ $("#heroText").textContent = w.subtitle;
+ $("#listTitle").textContent = w.items;
+ $("#search").placeholder = w.search;
 }
 
-/* -------------------------
-   MAIN RENDER
-------------------------- */
+/* ==========================================
+   MAIN
+========================================== */
 
 function render() {
-  renderLanguage();
-  renderCategories();
-  renderItems();
+ renderLanguage();
+ renderNavigation();
 
-  if (selectedItem) {
-    showDetail(selectedItem);
+ if (page === "home") renderHome();
+ if (page === "guide") {
+  const w = LANG[lang];
+  $("#wikiMain").innerHTML = `
+   <h2>📖 ${text(w.guide)}</h2>
+   <div class="guide-grid">
+    ${w.guides.map((g,i)=>`
+     <article class="guide-card">
+      <h3>${text(g.title)}</h3>
+      <p>${text(g.intro)}</p>
+      <button data-guide="${i}">${text(w.read)} →</button>
+     </article>
+    `).join("")}
+   </div>
+  `;
+ }
+ if (page === "items") renderItemPage();
+}
+
+function initialize() {
+ const required = [
+  "#heroTitle","#heroText","#search","#listTitle",
+  "#categories","#count","#items","#detail","#language"
+ ];
+
+ if (required.some(selector=>!$(selector))) {
+  console.error("GREEN HELL WIKI: HTML element missing.");
+  return;
+ }
+
+ installStyles();
+ ensureNavigation();
+
+ $("#categories").classList.add("wiki-hidden");
+ $("#count").classList.add("wiki-hidden");
+ $("#items").classList.add("wiki-hidden");
+ $("#detail").classList.add("wiki-hidden");
+ $("#search").classList.add("wiki-hidden");
+
+ $("#language").addEventListener("change",event=>{
+  if (LANG[event.target.value]) {
+   lang = event.target.value;
+   render();
   }
+ });
+
+ render();
+
+ console.log("GREEN HELL WIKI 2.0 ready!");
+ console.log("Item count:",ITEMS.length);
 }
 
-/* -------------------------
-   EVENTS
-------------------------- */
-
-$("#categories").addEventListener("click", event => {
-  const button = event.target.closest("[data-cat]");
-
-  if (!button) return;
-
-  category = button.dataset.cat;
-
-  render();
-});
-
-$("#items").addEventListener("click", event => {
-  const button = event.target.closest("[data-id]");
-
-  if (!button) return;
-
-  showDetail(button.dataset.id);
-});
-
-$("#search").addEventListener("input", () => {
-  renderItems();
-});
-
-$("#language").addEventListener("change", event => {
-  const nextLanguage = event.target.value;
-
-  if (!words[nextLanguage]) return;
-
-  lang = nextLanguage;
-
-  render();
-});
-
-/* -------------------------
-   INITIALIZE
-------------------------- */
-
-function initializeWiki() {
-  if (
-    !$("#heroTitle") ||
-    !$("#heroText") ||
-    !$("#search") ||
-    !$("#listTitle") ||
-    !$("#categories") ||
-    !$("#count") ||
-    !$("#items") ||
-    !$("#detail") ||
-    !$("#language")
-  ) {
-    console.error(
-      "GREEN HELL WIKI: Required HTML elements are missing."
-    );
-    return;
-  }
-
-  render();
-
-  console.log("GREEN HELL WIKI loaded!");
-  console.log("Items:", data.length);
-}
-
-initializeWiki();
-
-/* -------------------------
-   SERVICE WORKER
-------------------------- */
-
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker
-      .register("./sw.js")
-      .catch(error => {
-        console.warn(
-          "Service worker registration failed:",
-          error
-        );
-      });
-  });
-}
-
+initialize();
 
 /* BASIC WEAPONS AND TOOLS */
 

@@ -662,3 +662,223 @@ initialize();
   ko:x[7],en:x[8],ja:x[7],zh:x[8]
  }
 }))
+
+ITEMS.push(
+  {
+    id: "coconut-bowl",
+    cat: "tools",
+    emoji: "🥥",
+    name: {
+      ko: "코코넛 그릇",
+      en: "Coconut Bowl",
+      ja: "ココナッツの殻",
+      zh: "椰子碗"
+    },
+    desc: {
+      ko: "물을 담거나 음식을 조리하는 데 사용하는 그릇입니다.",
+      en: "A bowl used to hold water and cook food.",
+      ja: "水を入れたり料理に使ったりする器です。",
+      zh: "用于盛水和烹饪食物的碗。"
+    },
+    crafting: {
+      ko: "제작 불필요",
+      en: "No crafting required",
+      ja: "製作不要",
+      zh: "无需制作"
+    },
+    obtaining: {
+      ko: "코코넛을 먹거나 수확해 껍질을 얻습니다.",
+      en: "Harvest or eat a coconut to obtain the shells.",
+      ja: "ココナッツを食べるか収穫して殻を入手します。",
+      zh: "食用或采集椰子后获得椰子壳。"
+    }
+  },
+
+  {
+    id: "coconut-bidon",
+    cat: "tools",
+    emoji: "🍶",
+    name: {
+      ko: "코코넛 물통",
+      en: "Coconut Bidon",
+      ja: "ココナッツ水筒",
+      zh: "椰子水壶"
+    },
+    desc: {
+      ko: "물을 담아 이동할 수 있는 휴대용 물통입니다.",
+      en: "A portable container for carrying water.",
+      ja: "水を持ち運ぶための容器です。",
+      zh: "用于携带水的便携容器。"
+    },
+    crafting: {
+      ko: "코코넛 1개 + 밧줄 1개",
+      en: "1 Coconut + 1 Rope",
+      ja: "ココナッツ1個 + ロープ1本",
+      zh: "椰子1个 + 绳子1根"
+    },
+    obtaining: {
+      ko: "코코넛과 밧줄을 조합해 제작합니다. 재료를 조합하면 제작법이 표시됩니다.",
+      en: "Combine a coconut and rope. The recipe appears when the materials are combined.",
+      ja: "ココナッツとロープを組み合わせます。",
+      zh: "将椰子和绳子组合制作。"
+    }
+  },
+
+  {
+    id: "hand-drill",
+    cat: "tools",
+    emoji: "🔥",
+    name: {
+      ko: "손 드릴",
+      en: "Hand Drill",
+      ja: "ハンドドリル",
+      zh: "手摇钻"
+    },
+    desc: {
+      ko: "불을 피우는 데 사용하는 기본 도구입니다.",
+      en: "A basic tool used to start a fire.",
+      ja: "火を起こすための基本的な道具です。",
+      zh: "用于生火的基础工具。"
+    },
+    crafting: {
+      ko: "막대기 1개 + 작은 막대기 1개",
+      en: "1 Stick + 1 Small Stick",
+      ja: "棒1本 + 小さな棒1本",
+      zh: "木棍1根 + 小木棍1根"
+    },
+    obtaining: {
+      ko: "재료를 모아 제작합니다.",
+      en: "Craft it from the required materials.",
+      ja: "必要な材料を集めて製作します。",
+      zh: "收集所需材料后制作。"
+    }
+  },
+
+  {
+    id: "torch",
+    cat: "tools",
+    emoji: "🔦",
+    name: {
+      ko: "횃불",
+      en: "Torch",
+      ja: "たいまつ",
+      zh: "火把"
+    },
+    desc: {
+      ko: "어두운 장소를 밝히는 도구입니다.",
+      en: "A tool used to illuminate dark areas.",
+      ja: "暗い場所を照らす道具です。",
+      zh: "用于照亮黑暗区域的工具。"
+    },
+    crafting: {
+      ko: "막대기 1개 + 밧줄 1개. 수지 추가 가능",
+      en: "1 Stick + 1 Rope. Resin can also be added.",
+      ja: "棒1本 + ロープ1本。樹脂も追加できます。",
+      zh: "木棍1根 + 绳子1根，也可以加入树脂。"
+    },
+    obtaining: {
+      ko: "재료를 모아 제작합니다.",
+      en: "Craft it from the required materials.",
+      ja: "材料を集めて製作します。",
+      zh: "收集材料后制作。"
+    }
+  },
+
+  {
+    id: "fishing-rod",
+    cat: "tools",
+    emoji: "🎣",
+    name: {
+      ko: "낚싯대",
+      en: "Fishing Rod",
+      ja: "釣り竿",
+      zh: "鱼竿"
+    },
+    desc: {
+      ko: "물고기를 잡는 데 사용하는 도구입니다.",
+      en: "A tool used for fishing.",
+      ja: "魚を釣るための道具です。",
+      zh: "用于钓鱼的工具。"
+    },
+    crafting: {
+      ko: "긴 막대기 1개 + 깃털 2개 + 밧줄 1개 + 브라질너트 껍질 1개",
+      en: "1 Long Stick + 2 Feathers + 1 Rope + 1 Brazil Nut Shell",
+      ja: "長い棒1本 + 羽2枚 + ロープ1本 + ブラジルナッツの殻1個",
+      zh: "长木棍1根 + 羽毛2根 + 绳子1根 + 巴西坚果壳1个"
+    },
+    obtaining: {
+      ko: "재료를 모아 제작합니다. 낚시 관련 장소와 주변에서 재료를 찾아보세요.",
+      en: "Craft it from the required materials. Look for materials around fishing areas.",
+      ja: "材料を集めて製作します。",
+      zh: "收集材料后制作，可在钓鱼区域附近寻找材料。"
+    }
+  },
+
+  {
+    id: "fish-hook",
+    cat: "tools",
+    emoji: "🪝",
+    name: {
+      ko: "물고기 뼈 낚싯바늘",
+      en: "Fish Hook",
+      ja: "魚の骨の釣り針",
+      zh: "鱼骨鱼钩"
+    },
+    desc: {
+      ko: "낚시에 사용하는 낚싯바늘입니다.",
+      en: "A hook used for fishing.",
+      ja: "釣りに使う針です。",
+      zh: "用于钓鱼的鱼钩。"
+    },
+    crafting: {
+      ko: "물고기 뼈 1개",
+      en: "1 Fish Bone",
+      ja: "魚の骨1個",
+      zh: "鱼骨1个"
+    },
+    obtaining: {
+      ko: "물고기를 손질해 물고기 뼈를 얻은 뒤 제작합니다.",
+      en: "Obtain a fish bone from processing fish, then craft it.",
+      ja: "魚を解体して骨を入手し、製作します。",
+      zh: "处理鱼获得鱼骨后制作。"
+    }
+  },
+
+  {
+    id: "water-collector",
+    cat: "tools",
+    emoji: "💧",
+    name: {
+      ko: "빗물 수집기",
+      en: "Water Collector",
+      ja: "雨水収集器",
+      zh: "集水器"
+    },
+    desc: {
+      ko: "빗물을 모아 물을 얻는 시설입니다.",
+      en: "A structure that collects rainwater.",
+      ja: "雨水を集める設備です。",
+      zh: "用于收集雨水的设施。"
+    },
+    crafting: {
+      ko: "긴 막대기 4개 + 막대기 4개 + 밧줄 4개 + 바나나 잎 11개",
+      en: "4 Long Sticks + 4 Sticks + 4 Ropes + 11 Banana Leaves",
+      ja: "長い棒4本 + 棒4本 + ロープ4本 + バナナの葉11枚",
+      zh: "长木棍4根 + 木棍4根 + 绳子4根 + 香蕉叶11片"
+    },
+    obtaining: {
+      ko: "마약 밀매 캠프(51W 26S)에서 설계도를 찾을 수 있습니다.",
+      en: "The blueprint can be found at the Drug Trafficking Camp (51W 26S).",
+      ja: "麻薬密売キャンプ（51W 26S）で設計図を見つけられます。",
+      zh: "可在毒品走私营地（51W 26S）找到蓝图。"
+    }
+  }
+);
+
+<div class="detail-info">
+  <h3>🛠️ 제작 정보</h3>
+  <p>${item.crafting?.[lang] || "정보 확인 중"}</p>
+
+  <h3>📍 획득 정보</h3>
+  <p>${item.obtaining?.[lang] || "정보 확인 중"}</p>
+</div>

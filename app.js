@@ -1106,3 +1106,56 @@ if ("serviceWorker" in navigator) {
   });
 }
 
+
+/* BASIC WEAPONS AND TOOLS */
+
+["stone-axe","tools","🪓",
+ "돌도끼","Stone Axe","石の斧","石斧",
+ "나무와 자원을 다루는 기본 도구입니다.",
+ "A basic tool for working with wood and resources."],
+
+["axe","tools","🪓",
+ "도끼","Axe","斧","斧",
+ "나무와 자원을 다루는 도구입니다.",
+ "A tool for working with wood and resources."],
+
+["spear","weapons","🔱",
+ "창","Spear","槍","长矛",
+ "게임에 등장하는 기본 무기입니다.",
+ "A basic weapon found in the game."],
+
+["bamboo-spear","weapons","🎋",
+ "대나무 창","Bamboo Spear","竹の槍","竹矛",
+ "대나무를 활용한 창입니다.",
+ "A spear made using bamboo."],
+
+["bow","weapons","🏹",
+ "활","Bow","弓","弓",
+ "게임에 등장하는 원거리 무기입니다.",
+ "A ranged weapon found in the game."],
+
+["pickaxe","tools","⛏️",
+ "곡괭이","Pickaxe","つるはし","镐",
+ "채집과 자원 작업에 관련된 도구입니다.",
+ "A tool associated with gathering and resources."],
+
+["knife","tools","🔪",
+ "칼","Knife","ナイフ","刀",
+ "다양한 생존 활동에 사용하는 도구입니다.",
+ "A tool used for various survival activities."],
+
+["stone-spear","weapons","🔱",
+ "돌 창","Stone Spear","石の槍","石矛",
+ "돌을 활용한 창입니다.",
+ "A spear made using stone."]
+.map(x => ({
+ id:x[0],
+ cat:x[1],
+ emoji:x[2],
+ name:{
+  ko:x[3],en:x[4],ja:x[5],zh:x[6]
+ },
+ desc:{
+  ko:x[7],en:x[8],ja:x[7],zh:x[8]
+ }
+}))

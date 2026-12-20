@@ -880,40 +880,4 @@ function initialize() {
 
 initialize();
    
- // 추가 도구 6종
- makeItem("hand-drill-plank","tools","🪵",
-  ["판자 손 드릴","Hand Drill Plank","板のハンドドリル","木板手摇钻"],
-  ["판자를 이용해 불씨를 만드는 도구입니다.","A fire-starting tool using a plank.","板を使って火種を作る道具です。","使用木板制造火种的工具。"],
-  ["작은 막대기 1개 + 판자 1개","1 Small Stick + 1 Plank","小さな棒 1本 + 板 1枚","小木棍 1根 + 木板 1块"],
-  ["재료를 조합해 제작합니다.","Craft using the listed materials.","材料を組み合わせて作ります。","组合材料制作。"]),
 
- makeItem("weak-torch","tools","🔥",
-  ["약한 횃불","Weak Torch","弱いたいまつ","简易火把"],
-  ["어두운 곳을 밝히는 기본 횃불입니다.","A basic torch for lighting dark areas.","暗い場所を照らす基本的なたいまつです。","用于照亮黑暗区域的基础火把。"],
-  ["막대기 1개 + 밧줄 1개","1 Stick + 1 Rope","棒 1本 + ロープ 1本","木棍 1根 + 绳子 1根"],
-  ["재료를 조합해 제작합니다.","Craft using the listed materials.","材料を組み合わせて作ります。","组合材料制作。"]),
-
- makeItem("tribal-firestarter","tools","🔥",
-  ["부족민 불 피우개","Tribal Firestarter","部族の火起こし道具","部落生火器"],
-  ["불을 피우는 데 사용하는 특별한 도구입니다.","A special tool for starting fires.","火を起こすための特別な道具です。","用于生火的特殊工具。"],
-  ["막대기 2개 + 밧줄 2개","2 Sticks + 2 Ropes","棒 2本 + ロープ 2本","木棍 2根 + 绳子 2根"],
-  ["부족민 마을의 관련 설계 정보를 확인합니다.","Check the relevant blueprint at a tribal village.","部族の村で関連設計を確認します。","在部落村庄寻找相关蓝图。"]),
-
- makeItem("bamboo-fishing-rod","tools","🎣",
-  ["대나무 낚싯대","Bamboo Fishing Rod","竹の釣り竿","竹鱼竿"],
-  ["대나무로 만든 낚시 도구입니다.","A fishing tool made from bamboo.","竹で作られた釣り道具です。","用竹子制作的钓鱼工具。"],
-  ["긴 대나무 막대기 1개 + 밧줄 1개 + 깃털 2개 + 브라질너트 껍질 1개","1 Long Bamboo Stick + 1 Rope + 2 Feathers + 1 Brazil Nut Shell","長い竹 1本 + ロープ 1本 + 羽 2枚 + ブラジルナッツの殻 1個","长竹棍 1根 + 绳子 1根 + 羽毛 2根 + 巴西坚果壳 1个"],
-  ["재료를 모아 제작합니다.","Collect the materials and craft it.","材料を集めて作ります。","收集材料后制作。"]),
-
- makeItem("fish-hook","tools","🎣",
-  ["물고기 뼈 낚싯바늘","Fish Hook","魚の骨の釣り針","鱼骨鱼钩"],
-  ["낚시에 사용하는 낚싯바늘입니다.","A hook used for fishing.","釣りに使う釣り針です。","用于钓鱼的鱼钩。"],
-  ["물고기 뼈 1개","1 Fish Bone","魚の骨 1個","鱼骨 1个"],
-  ["물고기 뼈를 가공해 제작합니다.","Craft using a fish bone.","魚の骨を加工して作ります。","使用鱼骨制作。"]),
-
- makeItem("bone-hook","tools","🪝",
-  ["뼈 낚싯바늘","Bone Hook","骨の釣り針","骨钩"],
-  ["낚시에 사용하는 뼈 재료의 낚싯바늘입니다.","A fishing hook made from bone material.","骨素材で作られた釣り針です。","使用骨材料制作的鱼钩。"],
-  ["뼈 바늘 1개","1 Bone Needle","骨の針 1本","骨针 1根"],
-  ["뼈를 가공해 얻은 바늘을 사용합니다.","Use a needle obtained by processing bone.","骨を加工して得た針を使います。","使用加工骨头得到的骨针。"])
-]
